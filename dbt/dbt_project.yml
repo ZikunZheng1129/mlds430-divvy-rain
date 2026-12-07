@@ -1,0 +1,13 @@
+name: divvy_rain
+version: '1.0.0'
+config-version: 2
+profile: divvy_rain
+require-dbt-version: '>=1.10.5'
+
+vars:
+  start_date: '2025-07-01'
+  end_date_exclusive: '2025-10-01'
+
+models:
+  divvy_rain:
+    +materialized: table

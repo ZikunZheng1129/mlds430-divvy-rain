@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('SNOWFLAKE_RAW_DATABASE', target.database) }}"
+    schema: "{{ env_var('SNOWFLAKE_RAW_SCHEMA', 'DIVVY_RAW') }}"
+    tables:
+      - name: divvy_trips
+        description: Monthly Chicago Divvy trip records in their original columns.
+      - name: hourly_weather
+        description: Station precipitation observations normalized by the extractor to the beginning of each Chicago-local hourly interval.

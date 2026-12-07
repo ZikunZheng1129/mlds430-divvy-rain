@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: One row per ride in the July–September Divvy snapshot. Timestamps are Chicago local wall time.
+    columns:
+      - name: ride_id
+        description: Divvy's unique trip identifier.
+        data_tests: [not_null, unique]
+      - name: rider_type
+        description: Membership category reported for the trip.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['member', 'casual']
+      - name: started_at_local
+        description: Local start time including the minutes, seconds and source precision.
+        data_tests: [not_null]
+      - name: hour_local
+        description: Beginning of the local hour in which the ride starts.
+        data_tests: [not_null]
+
+  - name: stg_weather_hourly
+    description: Precipitation from one measuring station per Chicago local hour. Missing, trace, and measured precipitation remain distinguishable.
+    columns:
+      - name: hour_local
+        description: Start of the hourly precipitation interval.
+        data_tests: [not_null, unique]
+      - name: station_id
+        description: Station identifier reported by the extractor.
+        data_tests: [not_null]
+      - name: precipitation_in
+        description: Measured rain in inches. A trace has no numeric amount.
+      - name: precipitation_flag
+        description: Whether the amount was measured, below the reporting resolution, or unavailable.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['measured', 'trace', 'missing']
+      - name: weather_condition
+        description: Wet includes trace and positive measurements. Dry requires a measured zero. Unavailable data is Unknown.
+        data_tests: [not_null]
+
+  - name: fct_hourly_rides
+    description: One row for each local hour and rider type, including hours with zero rides and hours without usable weather.
+    columns:
+      - name: hour_local
+        description: Beginning of the local hourly interval.
+        data_tests: [not_null]
+      - name: rider_type
+        description: Member or casual. Both groups occur in every hour.
+        data_tests: [not_null]
+      - name: ride_count
+        description: Number of distinct staged rides in this hour and rider group.
+        data_tests: [not_null]
+      - name: precipitation_in
+        description: Numeric precipitation in inches when measured.
+      - name: precipitation_flag
+        description: Observation status. An hour absent from the weather source is missing.
+      - name: weather_condition
+        description: Dashboard weather grouping. Wet and Dry enter the rain comparison.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Wet', 'Dry', 'Unknown']
+      - name: is_weekday
+        description: True for Monday through Friday in Chicago, including weekday holidays.
+      - name: is_evening_rush
+        description: True from 17:00 inclusive through 19:00 exclusive, on any calendar day.

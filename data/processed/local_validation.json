@@ -1,0 +1,56 @@
+{
+  "validation_method": "Independent Python/SQLite reconstruction from source CSVs",
+  "sources": {
+    "202507-divvy-tripdata.csv": {
+      "raw_rows": 763432,
+      "unique_rides_added": 763330,
+      "outside_window": 102,
+      "exact_duplicate_rides": 0
+    },
+    "202508-divvy-tripdata.csv": {
+      "raw_rows": 790177,
+      "unique_rides_added": 790177,
+      "outside_window": 0,
+      "exact_duplicate_rides": 0
+    },
+    "202509-divvy-tripdata.csv": {
+      "raw_rows": 714759,
+      "unique_rides_added": 714759,
+      "outside_window": 0,
+      "exact_duplicate_rides": 0
+    }
+  },
+  "unique_rides": 2268266,
+  "station_id": "MDW",
+  "normalized_weather_hours": 2208,
+  "hours_with_precipitation_readings": 2190,
+  "mart_rows": 4416,
+  "weather_hours": {
+    "Dry": 2052,
+    "Wet": 138,
+    "Unknown": 18
+  },
+  "rush_by_rider": {
+    "casual": {
+      "wet_hours": 6,
+      "dry_hours": 126,
+      "unknown_hours": 0,
+      "wet_rides": 2332,
+      "dry_rides": 117303,
+      "wet_mean": 388.6666666666667,
+      "dry_mean": 930.9761904761905,
+      "percent_change": -58.251707117465024
+    },
+    "member": {
+      "wet_hours": 6,
+      "dry_hours": 126,
+      "unknown_hours": 0,
+      "wet_rides": 6003,
+      "dry_rides": 208830,
+      "wet_mean": 1000.5,
+      "dry_mean": 1657.3809523809523,
+      "percent_change": -39.63367332279845
+    }
+  },
+  "warehouse_comparison": "Matched all 4416 rows in hourly_rides.csv"
+}

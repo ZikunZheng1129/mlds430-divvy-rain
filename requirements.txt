@@ -1,0 +1,7 @@
+dbt-core>=1.10.5,<2
+dbt-snowflake>=1.10,<2
+snowflake-connector-python>=3.14,<5
+PyYAML>=6,<7
+pandas>=2,<3
+plotly>=5.24,<7
+streamlit>=1.45,<2
